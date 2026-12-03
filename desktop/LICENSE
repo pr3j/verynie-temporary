@@ -1,0 +1,33 @@
+Copyright (c) Verynie. All rights reserved.
+
+THIS IS A PLACEHOLDER ,  replace before distributing.
+
+You mentioned Verynie will be a licensed product, which almost certainly
+means you want a proprietary / commercial license here, not an open-source
+one (MIT, Apache-2.0, GPL, etc. all permit free redistribution and are
+the wrong choice for software you intend to sell). Since license choice
+has real legal consequences, this file intentionally does not guess for
+you.
+
+A few common paths for a commercially-licensed desktop app:
+
+  1. A short proprietary "all rights reserved" notice (what this file has
+     right now) ,  fine if you're not distributing source at all, just
+     compiled installers.
+  2. A EULA (End User License Agreement) presented at install/first run,
+     governing what a *purchaser* may do with the compiled app ,  separate
+     from this repository file, typically shown via a native dialog or a
+     page in the installer.
+  3. A source-available license (e.g. a custom "you may view/modify but
+     not resell" license, or something like the Business Source License)
+     if you want the code itself visible to customers or contributors
+     under restricted terms.
+
+Whichever you choose, also double check NOTICE.md ,  the third-party
+open-source dependencies listed there keep their own licenses regardless
+of what you choose for Verynie's own code, and several (the OFL-licensed
+fonts especially) have their own redistribution conditions to satisfy.
+
+Consider having a lawyer review the final terms before shipping paid
+copies ,  this is genuinely outside what a coding assistant should
+finalize on your behalf.

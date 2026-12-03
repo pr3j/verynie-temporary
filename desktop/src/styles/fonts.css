@@ -1,0 +1,83 @@
+/*
+ * Local, offline font bundling.
+ *
+ * The web build loaded these three families from Google Fonts via a
+ * `FONT_IMPORT` `@import url(...)` injected into the page, fine for a
+ * browser tab, wrong for a desktop app that should work with no network
+ * connection at all (see handoff notes: "in Tauri, consider bundling the
+ * font files locally instead").
+ *
+ * These @font-face rules register the SAME family names App.tsx already
+ * references via FONT_DISPLAY / FONT_BODY / FONT_MONO
+ * ('Bricolage Grotesque', 'IBM Plex Sans', 'IBM Plex Mono'), so no change
+ * to App.tsx is needed, the app just starts resolving them locally instead
+ * of over the network.
+ *
+ * SETUP (one-time, network access required ONCE at build/setup time, never
+ * at runtime): download the woff2 files for each family/weight below and
+ * place them at the paths referenced here. Both families are licensed under
+ * the SIL Open Font License, so bundling them in a commercial/licensed app
+ * is permitted, just keep each font's OFL.txt alongside it (see NOTICE.md).
+ *
+ *   - Bricolage Grotesque (variable, weights 400-800): https://fonts.google.com/specimen/Bricolage+Grotesque
+ *   - IBM Plex Sans (400/500/600):                     https://fonts.google.com/specimen/IBM+Plex+Sans
+ *   - IBM Plex Mono (400/500/600):                      https://fonts.google.com/specimen/IBM+Plex+Mono
+ *
+ * Until the files are added, the app falls back to the platform's default
+ * sans/mono stack (see FONT_DISPLAY/FONT_BODY/FONT_MONO's trailing
+ * `sans-serif` / `monospace` fallback in App.tsx). Iit degrades gracefully,
+ * it just won't look pixel-identical to the web build until fonts land.
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque-Variable.woff2") format("woff2-variations"),
+       url("/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+src-tauri/target/
+src-tauri/gen/
+
+# tauri
+src-tauri/Cargo.lock
+
+# fonts (bundled locally per src/styles/fonts.css ,  not committed, see public/fonts/README.md)
+public/fonts/*.woff2
+
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.local
+
+# built installers (copied out to releases)
+installers/

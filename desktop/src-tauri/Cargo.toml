@@ -1,0 +1,70 @@
+[package]
+name = "verynie"
+version = "0.1.0"
+description = "Verynie, the complete operating system for color."
+authors = ["Verynie"]
+edition = "2021"
+rust-version = "1.77"
+
+# See https://tauri.app/v1/guides/getting-started/setup/ for more info
+[lib]
+name = "verynie_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# "tray-icon" enables tauri::tray + tauri::menu for the system tray (close-to-tray,
+# tray menu). If a future Tauri 2.x point release splits menu support into its own
+# feature flag, `cargo build` will say so plainly, add it here.
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-store = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Native AI HTTP calls (kept out of the webview -> key never touches devtools/JS).
+# default-features = false + rustls-tls avoids needing a system OpenSSL install,
+# which matters a lot for reproducible cross-platform builds.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# OS keychain (Keychain / Credential Manager / Secret Service) for the user's AI API key(s).
+# NOTE: keyring's default feature set has shifted between 2.x releases, especially on Linux
+# (Secret Service vs. plain-text fallback backends). If `cargo build` complains about a
+# missing platform backend, check https://docs.rs/keyring for the current feature flags
+# for your target platform and add them here.
+keyring = "2"
+
+# Local SQLite for Projects (durable, queryable, see src/db.rs). "bundled" compiles
+# SQLite from source so the app doesn't depend on a system libsqlite3 being present.
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# "Run at login" / "run at login, straight to tray" (src/commands/autostart.rs).
+# Used directly (rather than tauri-plugin-autostart) so we have full, version-stable
+# control over the extra launch arg ("--tray") that decides whether the app opens its
+# window immediately on a login-triggered launch or stays tray-only. MIT licensed.
+auto-launch = "0.5"
+
+# Native color engine (src/color/), image decoding for full-resolution palette
+# extraction, k-means seeding, and base64 to carry image bytes over the invoke
+# bridge as a plain string (simpler and more version-stable than assuming a
+# particular raw-byte IPC API is available).
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+rand = "0.8"
+base64 = "0.22"
+dahgan_license = { path = "crates/dahgan-license" }
+
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3
+

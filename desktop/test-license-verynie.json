@@ -1,0 +1,14 @@
+{
+    "license_id": "verynie-test-001",
+    "account_public_id": "DGN-VERYNIETEST-001",
+    "customer_email": "test@verynie.local",
+    "product": "VELORA",
+    "edition": "personal",
+    "purchase_date": "2026-11-18T00:00:00Z",
+    "issue_date": "2026-11-18T00:00:00Z",
+    "version": 1,
+    "allowed_activations": 5,
+    "expires_at": null,
+    "features": [],
+    "signature": "ZVB5Icex1Ty5lI3b1cenWBHsHDIk7B4U1BLBgNqboSzf8jETFPe1qtp3\/3U4tBB32kWkU3vJCSCcqqSsuaMpAQ=="
+}
